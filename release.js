@@ -1,1 +1,1 @@
-window.RELEASE = {"version": "1.2.0", "bytes": 62407671, "sha256": "840068a31ea9138b5102f6bac61bd2e1ddead3046541196cc13b79f7502f2afa"};
+window.RELEASE = {"version": "1.3.0", "bytes": 62410752, "sha256": "b29860337e1435e847313685d7095e8c94577de16a414dad4c7472e413933305"};
