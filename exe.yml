@@ -1,0 +1,62 @@
+name: Windows o'rnatuvchi
+on:
+  push:
+    paths: [GRENARKO-AI-windows.zip]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  exe:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Manbani ochish
+        run: Expand-Archive GRENARKO-AI-windows.zip src
+      - name: Kutubxonalar
+        working-directory: src/GRENARKO-AI
+        run: pip install -r requirements.txt -r requirements-app.txt pyinstaller
+      - name: Qurish
+        working-directory: src/GRENARKO-AI
+        run: |
+          python make_test_data.py
+          pyinstaller --noconfirm --windowed --name "GRENARKO AI" --icon assets/olovcha.ico --contents-directory . --paths . --collect-submodules app --collect-submodules aiogram --collect-data tzdata --collect-data reportlab --hidden-import run --hidden-import setup --add-data "assets;assets" --add-data "fonts;fonts" --add-data "test_data;test_data" --add-data "chrome_extension;chrome_extension" --exclude-module pytest app_run.py
+      - name: O'z-o'zini tekshirish
+        working-directory: src/GRENARKO-AI/dist/GRENARKO AI
+        run: |
+          $p = Start-Process ".\GRENARKO AI.exe" -ArgumentList "--selftest" -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "selftest tugamadi" }
+          Get-Content selftest.log
+          if ($p.ExitCode -ne 0) { throw "selftest xato" }
+          Remove-Item selftest.log
+      - name: O'rnatuvchi
+        working-directory: src/GRENARKO-AI
+        run: |
+          choco install innosetup -y --no-progress
+          $v = python -c "from app.version import VERSION; print(VERSION)"
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DVersion=$v" tools\ornatuvchi.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC xato" }
+          "VERSION=$v" | Out-File -Append $env:GITHUB_ENV
+      - name: O'rnatib tekshirish
+        working-directory: src/GRENARKO-AI/chiqish
+        run: |
+          Start-Process .\GRENARKO-AI-Setup.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES" -Wait
+          $dir = "$env:LOCALAPPDATA\Programs\GRENARKO AI"
+          $p = Start-Process "$dir\GRENARKO AI.exe" -ArgumentList "--selftest" -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "selftest tugamadi" }
+          Get-Content "$dir\selftest.log"
+          if ($p.ExitCode -ne 0) { throw "o'rnatilgan nusxa xato" }
+          $h = (Get-FileHash GRENARKO-AI-Setup.exe).Hash.ToLower()
+          $n = (Get-Item GRENARKO-AI-Setup.exe).Length
+          "{`"version`": `"$env:VERSION`", `"bytes`": $n, `"sha256`": `"$h`"}" | Tee-Object info.json
+      - name: Nashr qilish
+        working-directory: src/GRENARKO-AI/chiqish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          $info = Get-Content info.json
+          gh release create "v$env:VERSION" GRENARKO-AI-Setup.exe info.json --title "GRENARKO AI $env:VERSION" --notes "$info"
