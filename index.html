@@ -22,7 +22,7 @@
     <canvas id="embers" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero">
-        <p class="pill"><i></i>GRENARKO AI 1.0.0 — bepul</p>
+        <p class="pill"><i></i>GRENARKO AI 1.1.0 — bepul</p>
         <h1><span class="line"><span>Buyruq bering.</span></span><span class="line dim"><span>Ishni GRENARKO bajaradi.</span></span></h1>
         <div class="split">
           <p>Windows kompyuteringiz uchun yordamchi. Buyruq yozasiz yoki tugmani bosasiz. Telegram bot orqali telefondan ham buyruq berasiz.</p>
@@ -39,7 +39,7 @@
       <img class="shot" src="app.png" alt="GRENARKO AI ilovasining bosh oynasi" width="1440" height="860" loading="lazy">
     <h2 class="sub">Qanday ishlaydi</h2>
     <div class="steps">
-      <article><b>01</b><h3>Yuklab oling</h3><p>Zip faylni yuklab, ORNATISH.bat orqali o'rnatasiz.</p></article>
+      <article><b>01</b><h3>Yuklab oling</h3><p>Bitta o'rnatuvchi faylni yuklab, «Install» ni bosasiz.</p></article>
       <article><b>02</b><h3>Hisob yarating</h3><p>Email va parol yaratasiz, ruxsatlarni o'qib tasdiqlaysiz.</p></article>
       <article><b>03</b><h3>Buyruq bering</h3><p>Ilovada yozasiz, tugmani bosasiz yoki o'z Telegram botingizdan yuborasiz.</p></article>
     </div>
@@ -57,12 +57,13 @@
       <li>Ma'lumotlar, hisob va hisobotlar sizning kompyuteringizda qoladi.</li>
       <li>Birinchi kirishda ilova kerakli ruxsatlarni ko'rsatadi. Rozi bo'lmasangiz, ochilmaydi.</li>
       <li>Parol ochiq holda saqlanmaydi.</li>
+      <li>Ilova ochilganda yangi versiya borligini shu saytdan tekshiradi.</li>
       <li>Telegram botdan foydalansangiz, xabarlar va fayllar Telegram orqali o'tadi.</li>
     </ul>
     <h2>Hozircha yo'q</h2>
     <p>1C ga to'g'ridan-to'g'ri ulanish va AI xodimlar hali ishlamaydi. Ular keyingi versiyalar uchun rejada.</p>
     <h2>Ko'p so'raladigan savollar</h2>
-    <details><summary>Dastur bepulmi?</summary><p>Hozirgi 1.0.0 versiyani bepul yuklab olasiz.</p></details>
+    <details><summary>Dastur bepulmi?</summary><p>Hozirgi 1.1.0 versiyani bepul yuklab olasiz.</p></details>
     <details><summary>API kalit kerakmi?</summary><p>Yo'q. Bu versiya AI xizmatiga ulanmaydi.</p></details>
     <details><summary>Telefonga o'rnatsa bo'ladimi?</summary><p>Yo'q, dastur Windows uchun. Telefondan o'zingiz ulagan Telegram bot orqali buyruq berasiz. Buning uchun kompyuter yoniq va bot ishga tushirilgan bo'lishi kerak.</p></details>
     <details><summary>Ma'lumotlarim qayerda saqlanadi?</summary><p>Hisob va hisobotlar kompyuteringizda. Telegram bot ishlatsangiz, xabar va fayllar Telegram orqali o'tadi.</p></details>
@@ -80,7 +81,7 @@
       </div>
     </div>
     <div class="getbox">
-      <a class="get" id="get" href="GRENARKO-AI-windows.zip" download>
+      <a class="get" id="get" href="https://github.com/AKBARUZB71/grenarko/releases/latest/download/GRENARKO-AI-Setup.exe">
         <span class="face"><span id="label">Download</span>
           <svg viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="M8 22a7 7 0 0 1-1-13.9A9.5 9.5 0 0 1 25 9.2 6.5 6.5 0 0 1 24.5 22z"/><path fill="none" stroke="#1a1216" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M16 9v8m-4-3.5 4 4 4-4"/></svg>
         </span>
@@ -91,13 +92,13 @@
     <p id="phone" class="note" hidden>Bu Windows dasturi, telefonga o'rnatilmaydi. Shu sahifani kompyuterda oching. <button id="copy">Havolani nusxalash</button></p>
     <h3>O'rnatish</h3>
     <ol>
-      <li><a href="https://www.python.org/downloads/windows/" rel="noopener" target="_blank">python.org</a> dan Python 3.12 o'rnating va «Add python.exe to PATH» ni belgilang.</li>
-      <li>Yuklangan zip faylni oching: o'ng tugma → «Extract All».</li>
-      <li><b>ORNATISH.bat</b> ni ishga tushiring. Internet kerak, birinchi marta bir necha daqiqa oladi.</li>
+      <li>Yuklangan <b>GRENARKO-AI-Setup.exe</b> faylini oching. Python yoki boshqa dastur kerak emas.</li>
+      <li>«Windows protected your PC» chiqsa: «More info» → «Run anyway».</li>
+      <li>«Install» ni bosing. Ish stolida «GRENARKO AI» belgisi paydo bo'ladi.</li>
       <li>Email va parol yarating, ruxsatlarni o'qib, rozi bo'lsangiz «Ruxsat berish va kirish» ni bosing.</li>
     </ol>
     <p class="note">Dasturda hali raqamli imzo yo'q, shuning uchun Windows ogohlantirish ko'rsatishi mumkin. Faylni faqat shu saytdan oling va tekshiruv kodini solishtiring.</p>
-    <details><summary>Fayl tekshiruv kodi (SHA-256)</summary><code id="sha">—</code><p class="muted">PowerShell: <code>Get-FileHash .\GRENARKO-AI-windows.zip</code></p></details>
+    <details><summary>Fayl tekshiruv kodi (SHA-256)</summary><code id="sha">—</code><p class="muted">PowerShell: <code>Get-FileHash .\GRENARKO-AI-Setup.exe</code></p></details>
     </div>
   </section>
   <section id="aloqa">
